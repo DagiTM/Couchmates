@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Title extends Model
@@ -14,6 +15,11 @@ class Title extends Model
     public function rating(): HasOne
     {
         return $this->hasOne(TitleRating::class, 'title_id', 'title_id');
+    }
+
+    public function genres(): BelongsToMany
+    {
+        return $this->belongsToMany(Genre::class, 'title_genres', 'title_id', 'genre_id');
     }
 
     // Full poster URL built from the TMDB image path stored in poster_url

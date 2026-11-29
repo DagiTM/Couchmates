@@ -6,10 +6,12 @@
 
     @forelse($titles as $title)
         @if($title->poster_src)
-            <img src="{{ $title->poster_src }}" alt="{{ $title->primaryTitle }}" width="100">
+            <a href="{{ route('titles.show', $title) }}">
+                <img src="{{ $title->poster_src }}" alt="{{ $title->primaryTitle }}" width="100">
+            </a>
         @endif
         <br>
-        {{ $title->primaryTitle }}
+        <a href="{{ route('titles.show', $title) }}">{{ $title->primaryTitle }}</a>
         @if($title->startYear)
             ({{ $title->startYear }})
         @endif
