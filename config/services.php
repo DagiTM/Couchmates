@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'tmdb' => [
+        'token' => env('TMDB_TOKEN'),
+        'image_base' => 'https://image.tmdb.org/t/p/',
+    ],
 ];
